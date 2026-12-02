@@ -11,6 +11,14 @@
   <h1><%= title %></h1>
   <p>Выбери монарха, чтобы узнать о его владениях и способностях.</p>
 
+  <div class="element-filter">
+    <span>Стихия:</span>
+    <% elements.forEach(function(el) { %>
+      <% const href = el === 'Все' ? '/' : '/?element=' + encodeURIComponent(el); %>
+      <a href="<%= href %>" class="filter-btn <%= selectedElement === el ? 'active' : '' %>"><%= el %></a>
+    <% }); %>
+  </div>
+
   <div class="monarchs-grid">
     <% monarchs.forEach(function(monarch) { %>
       <article class="monarch-card" style="--accent: <%= monarch.accent %>;">

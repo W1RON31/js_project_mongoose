@@ -3,9 +3,24 @@ const router = express.Router();
 const monarchs = require('../data/monarchs');
 
 router.get('/', function(req, res) {
+  const selectedElement = (req.query.element || '').trim();
+  const allMonarchs = Object.values(monarchs);
+
+  const filteredMonarchs = selectedElement && selectedElement !== 'Все'
+    ? allMonarchs.filter(function(monarch) {
+        return monarch.element.toLowerCase() === selectedElement.toLowerCase();
+      })
+    : allMonarchs;
+
+  const elements = ['Все', ...new Set(allMonarchs.map(function(monarch) {
+    return monarch.element;
+  }))];
+
   res.render('index', {
     title: 'Monarch — Мир Правителей',
-    monarchs: Object.values(monarchs)
+    monarchs: filteredMonarchs,
+    elements: elements,
+    selectedElement: selectedElement || 'Все'
   });
 });
 
