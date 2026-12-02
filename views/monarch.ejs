@@ -13,5 +13,12 @@
   <p><strong class="monarch-accent">Стихия:</strong> <%= element %></p>
   <p><strong class="monarch-accent">Владения:</strong> <%= domain %></p>
   <p><%= description %></p>
+
+  <h2 class="monarch-accent">Способности</h2>
+  <ul>
+    <% abilities.forEach(function(ability) { %>
+      <li><%= ability %></li>
+    <% }); %>
+  </ul>
 </body>
 </html>
