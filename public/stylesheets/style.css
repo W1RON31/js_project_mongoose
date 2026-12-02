@@ -112,3 +112,24 @@ header a.active {
   font-weight: bold;
   text-decoration: underline;
 }
+
+.monarch-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.search-input {
+  min-width: 240px;
+  padding: 6px 10px;
+  border: 1px solid #666;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+}
+
+.empty-state {
+  margin-top: 20px;
+  opacity: 0.85;
+}

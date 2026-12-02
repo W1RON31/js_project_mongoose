@@ -11,13 +11,33 @@
   <h1><%= title %></h1>
   <p>Выбери монарха, чтобы узнать о его владениях и способностях.</p>
 
+  <form class="monarch-toolbar" method="get" action="/">
+    <input
+      type="text"
+      name="q"
+      value="<%= searchQuery %>"
+      placeholder="Поиск по имени, титулу или способности..."
+      class="search-input"
+    >
+    <% if (selectedElement && selectedElement !== 'Все') { %>
+      <input type="hidden" name="element" value="<%= selectedElement %>">
+    <% } %>
+    <button type="submit" class="filter-btn">Найти</button>
+    <a href="/" class="filter-btn">Сбросить</a>
+  </form>
+
   <div class="element-filter">
     <span>Стихия:</span>
     <% elements.forEach(function(el) { %>
-      <% const href = el === 'Все' ? '/' : '/?element=' + encodeURIComponent(el); %>
+      <% const queryParam = searchQuery ? '&q=' + encodeURIComponent(searchQuery) : ''; %>
+      <% const href = el === 'Все' ? (searchQuery ? '/?q=' + encodeURIComponent(searchQuery) : '/') : '/?element=' + encodeURIComponent(el) + queryParam; %>
       <a href="<%= href %>" class="filter-btn <%= selectedElement === el ? 'active' : '' %>"><%= el %></a>
     <% }); %>
   </div>
+
+  <% if (monarchs.length === 0) { %>
+    <p class="empty-state">По такому запросу монархов не найдено. Нажми «Сбросить», чтобы увидеть всех.</p>
+  <% } %>
 
   <div class="monarchs-grid">
     <% monarchs.forEach(function(monarch) { %>

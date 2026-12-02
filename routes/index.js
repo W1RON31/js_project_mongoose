@@ -4,13 +4,30 @@ const monarchs = require('../data/monarchs');
 
 router.get('/', function(req, res) {
   const selectedElement = (req.query.element || '').trim();
+  const searchQuery = (req.query.q || '').trim().toLowerCase();
   const allMonarchs = Object.values(monarchs);
 
-  const filteredMonarchs = selectedElement && selectedElement !== 'Все'
-    ? allMonarchs.filter(function(monarch) {
-        return monarch.element.toLowerCase() === selectedElement.toLowerCase();
-      })
-    : allMonarchs;
+  const filteredMonarchs = allMonarchs.filter(function(monarch) {
+    const matchesElement =
+      !selectedElement ||
+      selectedElement === 'Все' ||
+      monarch.element.toLowerCase() === selectedElement.toLowerCase();
+
+    const searchableText = [
+      monarch.name,
+      monarch.title,
+      monarch.element,
+      monarch.domain,
+      monarch.description,
+      ...(monarch.abilities || [])
+    ]
+      .join(' ')
+      .toLowerCase();
+
+    const matchesQuery = !searchQuery || searchableText.includes(searchQuery);
+
+    return matchesElement && matchesQuery;
+  });
 
   const elements = ['Все', ...new Set(allMonarchs.map(function(monarch) {
     return monarch.element;
@@ -20,7 +37,8 @@ router.get('/', function(req, res) {
     title: 'Monarch — Мир Правителей',
     monarchs: filteredMonarchs,
     elements: elements,
-    selectedElement: selectedElement || 'Все'
+    selectedElement: selectedElement || 'Все',
+    searchQuery: req.query.q || ''
   });
 });
 
