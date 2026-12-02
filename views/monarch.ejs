@@ -1,24 +1,16 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <title><%= name %></title>
-  <link rel="stylesheet" href="/stylesheets/style.css">
+  <title><%= title %></title>
 </head>
-<body style="--accent: <%= accent %>;">
-  <%- include('partials/header') %>
-
-  <h1 class="monarch-accent"><%= name %></h1>
-  <p><strong class="monarch-accent">Титул:</strong> <%= title %></p>
-  <p><strong class="monarch-accent">Стихия:</strong> <%= element %></p>
-  <p><strong class="monarch-accent">Владения:</strong> <%= domain %></p>
-  <p><%= description %></p>
-
-  <h2 class="monarch-accent">Способности</h2>
-  <ul>
-    <% abilities.forEach(function(ability) { %>
-      <li><%= ability %></li>
-    <% }); %>
-  </ul>
+<body>
+  <h1><%= title %></h1>
+  <% if (picture) { %>
+    <img src="<%= picture %>" alt="<%= title %>" width="220">
+  <% } %>
+  <p><%= desc %></p>
+  <% if (element) { %><p><strong>Стихия:</strong> <%= element %></p><% } %>
+  <% if (domain) { %><p><strong>Владение:</strong> <%= domain %></p><% } %>
 </body>
 </html>
