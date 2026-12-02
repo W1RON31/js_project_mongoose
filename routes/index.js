@@ -8,17 +8,29 @@ router.get('/', function(req, res, next) {
 
 /* Страница Игниса */
 router.get('/ignis', function(req, res, next) {
-  res.send("<h1>Монарх Игнис</h1>");
+  res.render('monarch', {
+    name: 'Игнис',
+    title: 'Владыка Пламени',
+    description: 'Монарх огненных земель и кузниц.'
+  });
 });
 
 /* Страница Люмины */
 router.get('/lumina', function(req, res, next) {
-  res.send("<h1>Монарх Люмина</h1>");
+  res.render('monarch', {
+    name: 'Люмина',
+    title: 'Хранительница Света',
+    description: 'Монархиня сияющих вершин и рассвета.'
+  });
 });
 
 /* Страница Умбры */
 router.get('/umbra', function(req, res, next) {
-  res.send("<h1>Монарх Умбра</h1>");
+  res.render('monarch', {
+    name: 'Умбра',
+    title: 'Повелитель Теней',
+    description: 'Монарх ночных пределов и безмолвия.'
+  });
 });
 
 module.exports = router;
