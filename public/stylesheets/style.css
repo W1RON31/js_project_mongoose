@@ -60,3 +60,8 @@ h1.monarch-accent,
 .monarch-accent {
   color: var(--accent, #fbbf24);
 }
+
+header a.active {
+  color: #ffffff;
+  text-decoration: underline;
+}
