@@ -7,19 +7,15 @@ router.get('/', function(req, res, next) {
   res.render('index', { title: 'Monarch Realm' });
 });
 
-/* Страница Игниса */
-router.get('/ignis', function(req, res, next) {
-  res.render('monarch', monarchs.ignis);
-});
+/* Страница конкретного монарха по slug */
+router.get('/monarchs/:slug', function(req, res, next) {
+  const monarch = monarchs[req.params.slug];
 
-/* Страница Люмины */
-router.get('/lumina', function(req, res, next) {
-  res.render('monarch', monarchs.lumina);
-});
+  if (!monarch) {
+    return next();
+  }
 
-/* Страница Умбры */
-router.get('/umbra', function(req, res, next) {
-  res.render('monarch', monarchs.umbra);
+  res.render('monarch', monarch);
 });
 
 module.exports = router;
