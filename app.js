@@ -8,6 +8,7 @@ const mongoose = require('mongoose');
 mongoose.connect('mongodb://127.0.0.1:27017/monarch_db');
 
 const indexRouter = require('./routes/index');
+const monarchsRouter = require('./routes/monarchs');
 
 const app = express();
 
@@ -21,6 +22,7 @@ app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/', indexRouter);
+app.use('/monarchs', monarchsRouter);
 
 app.use(function(req, res, next) {
   next(createError(404));
