@@ -1,55 +1,13 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
   <title><%= title %></title>
-  <link rel="stylesheet" href="/stylesheets/style.css">
 </head>
 <body>
-  <%- include('partials/header') %>
-
+  <%- include('./layout/page') %>
   <h1><%= title %></h1>
-  <p>Выбери монарха, чтобы узнать о его владениях и способностях.</p>
-
-  <form class="monarch-toolbar" method="get" action="/">
-    <input
-      type="text"
-      name="q"
-      value="<%= searchQuery %>"
-      placeholder="Поиск по имени, титулу или способности..."
-      class="search-input"
-    >
-    <% if (selectedElement && selectedElement !== 'Все') { %>
-      <input type="hidden" name="element" value="<%= selectedElement %>">
-    <% } %>
-    <button type="submit" class="filter-btn">Найти</button>
-    <a href="/" class="filter-btn">Сбросить</a>
-  </form>
-
-  <div class="element-filter">
-    <span>Стихия:</span>
-    <% elements.forEach(function(el) { %>
-      <% const queryParam = searchQuery ? '&q=' + encodeURIComponent(searchQuery) : ''; %>
-      <% const href = el === 'Все' ? (searchQuery ? '/?q=' + encodeURIComponent(searchQuery) : '/') : '/?element=' + encodeURIComponent(el) + queryParam; %>
-      <a href="<%= href %>" class="filter-btn <%= selectedElement === el ? 'active' : '' %>"><%= el %></a>
-    <% }); %>
-  </div>
-
-  <% if (monarchs.length === 0) { %>
-    <p class="empty-state">По такому запросу монархов не найдено. Нажми «Сбросить», чтобы увидеть всех.</p>
-  <% } %>
-
-  <div class="monarchs-grid">
-    <% monarchs.forEach(function(monarch) { %>
-      <article class="monarch-card" style="--accent: <%= monarch.accent %>;">
-        <h2 class="monarch-accent"><%= monarch.name %></h2>
-        <p><strong>Титул:</strong> <%= monarch.title %></p>
-        <p><strong>Стихия:</strong> <%= monarch.element %></p>
-        <p><strong>Владения:</strong> <%= monarch.domain %></p>
-        <p><%= monarch.description %></p>
-        <a class="monarch-link" href="/monarchs/<%= monarch.slug %>">Перейти к монарху →</a>
-      </article>
-    <% }); %>
-  </div>
+  <p>Welcome to <%= title %></p>
+  <p>Счетчик: <%= counter %></p>
 </body>
 </html>
