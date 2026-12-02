@@ -1,28 +1,29 @@
 ﻿const mongoose = require('mongoose');
+const { Monarch } = require('./models/monarch.js');
 
-mongoose.connect('mongodb://127.0.0.1:27017/monarch_db');
+async function run() {
+  await mongoose.connect('mongodb://127.0.0.1:27017/monarch_db');
 
-const schema = mongoose.Schema({
-  name: String,
-  element: String,
-  domain: String,
-  powerLevel: Number
-});
+  try {
+    const invalidDoc = new Monarch({ title: 'Lumina' });
+    await invalidDoc.save();
+  } catch (err) {
+    console.log('Ожидаемая ошибка валидации:', err.message);
+  }
 
-schema.methods.roar = function () {
-  console.log(`${this.name} пробуждает стихию (${this.element})`);
-};
+  const lumina = new Monarch({
+    title: 'Lumina',
+    nick: 'lumina_7_3',
+    element: 'Light',
+    domain: 'Dawnspire',
+    powerLevel: 92,
+    avatar: '/images/lumina.png',
+    desc: 'Хранительница рассветного шпиля и сияющего света.'
+  });
 
-const Monarch = mongoose.model('Monarch', schema);
+  const saved = await lumina.save();
+  console.log('Сохранён документ:', saved);
+  await mongoose.connection.close();
+}
 
-const ignis = new Monarch({
-  name: 'Ignis',
-  element: 'Fire',
-  domain: 'Ashlands',
-  powerLevel: 95
-});
-
-ignis.save().then(() => {
-  ignis.roar();
-  mongoose.connection.close();
-});
+run().catch(console.error);
