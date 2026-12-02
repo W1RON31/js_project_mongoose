@@ -5,11 +5,11 @@
   <title><%= name %></title>
   <link rel="stylesheet" href="/stylesheets/style.css">
 </head>
-<body>
+<body style="--accent: <%= accent %>;">
   <%- include('partials/header') %>
 
-  <h1 style="color: <%= accent %>;"><%= name %></h1>
-  <p><strong style="color: <%= accent %>;">Титул:</strong> <%= title %></p>
+  <h1 class="monarch-accent"><%= name %></h1>
+  <p><strong class="monarch-accent">Титул:</strong> <%= title %></p>
   <p><%= description %></p>
 </body>
 </html>

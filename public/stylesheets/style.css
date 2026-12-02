@@ -55,3 +55,8 @@ li a {
 li a:hover {
   text-decoration: underline;
 }
+
+h1.monarch-accent,
+.monarch-accent {
+  color: var(--accent, #fbbf24);
+}

@@ -10,6 +10,14 @@ router.get('/', function(req, res, next) {
   });
 });
 
+/* Информация о мире Monarch */
+router.get('/realm', function(req, res, next) {
+  res.render('realm', {
+    title: 'О мире Monarch',
+    summary: 'Владения Игниса, Люмины и Умбры — три стихии и три трона.'
+  });
+});
+
 /* Страница конкретного монарха по slug */
 router.get('/monarchs/:slug', function(req, res, next) {
   const monarch = monarchs[req.params.slug];
