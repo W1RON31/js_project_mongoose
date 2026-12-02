@@ -5,6 +5,7 @@ const cookieParser = require('cookie-parser');
 const logger = require('morgan');
 const mongoose = require('mongoose');
 const session = require('express-session');
+const MongoStore = require('connect-mongo');
 
 mongoose.connect('mongodb://127.0.0.1:27017/monarch_db');
 
@@ -27,7 +28,8 @@ app.use(session({
   cookie: { maxAge: 60 * 1000 },
   proxy: true,
   resave: true,
-  saveUninitialized: true
+  saveUninitialized: true,
+  store: MongoStore.create({ mongoUrl: 'mongodb://127.0.0.1:27017/monarch_db' })
 }));
 
 app.use('/', indexRouter);
