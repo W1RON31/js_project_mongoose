@@ -3,6 +3,8 @@ const monarchs = {
     slug: 'ignis',
     name: 'Игнис',
     title: 'Владыка Пламени',
+    element: 'Пламя',
+    domain: 'Пепельные Кузницы и Огненные Земли',
     description: 'Монарх огненных земель и кузниц.',
     accent: '#ff5722'
   },
@@ -10,6 +12,8 @@ const monarchs = {
     slug: 'lumina',
     name: 'Люмина',
     title: 'Хранительница Света',
+    element: 'Свет',
+    domain: 'Сияющие Вершины и Рассветный Предел',
     description: 'Монархиня сияющих вершин и рассвета.',
     accent: '#ffd54f'
   },
@@ -17,6 +21,8 @@ const monarchs = {
     slug: 'umbra',
     name: 'Умбра',
     title: 'Повелитель Теней',
+    element: 'Тень',
+    domain: 'Ночные Пределы и Безмолвный Дол',
     description: 'Монарх ночных пределов и безмолвия.',
     accent: '#a855f7'
   }
