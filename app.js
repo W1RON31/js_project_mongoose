@@ -37,6 +37,8 @@ app.use(function(req, res, next) {
   next();
 });
 
+app.use(require('./middlewares/createMenu.js'));
+
 app.use('/', indexRouter);
 app.use('/monarchs', monarchsRouter);
 
