@@ -4,7 +4,10 @@ var monarchs = require('../data/monarchs');
 
 /* GET home page. */
 router.get('/', function(req, res, next) {
-  res.render('index', { title: 'Monarch Realm' });
+  res.render('index', {
+    title: 'Monarch Realm',
+    monarchs: Object.values(monarchs)
+  });
 });
 
 /* Страница конкретного монарха по slug */
