@@ -1,5 +1,6 @@
 var express = require('express');
 var router = express.Router();
+var monarchs = require('../data/monarchs');
 
 /* GET home page. */
 router.get('/', function(req, res, next) {
@@ -8,29 +9,17 @@ router.get('/', function(req, res, next) {
 
 /* Страница Игниса */
 router.get('/ignis', function(req, res, next) {
-  res.render('monarch', {
-    name: 'Игнис',
-    title: 'Владыка Пламени',
-    description: 'Монарх огненных земель и кузниц.'
-  });
+  res.render('monarch', monarchs.ignis);
 });
 
 /* Страница Люмины */
 router.get('/lumina', function(req, res, next) {
-  res.render('monarch', {
-    name: 'Люмина',
-    title: 'Хранительница Света',
-    description: 'Монархиня сияющих вершин и рассвета.'
-  });
+  res.render('monarch', monarchs.lumina);
 });
 
 /* Страница Умбры */
 router.get('/umbra', function(req, res, next) {
-  res.render('monarch', {
-    name: 'Умбра',
-    title: 'Повелитель Теней',
-    description: 'Монарх ночных пределов и безмолвия.'
-  });
+  res.render('monarch', monarchs.umbra);
 });
 
 module.exports = router;
