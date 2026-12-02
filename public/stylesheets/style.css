@@ -65,3 +65,29 @@ header a.active {
   color: #ffffff;
   text-decoration: underline;
 }
+
+.monarchs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.monarch-card {
+  border: 1px solid var(--accent, #666);
+  border-radius: 10px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.monarch-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--accent, #fff);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.monarch-link:hover {
+  text-decoration: underline;
+}

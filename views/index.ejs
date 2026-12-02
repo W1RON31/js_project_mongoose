@@ -9,14 +9,19 @@
   <%- include('partials/header') %>
 
   <h1><%= title %></h1>
-  <p>Выберите монарха:</p>
+  <p>Выбери монарха, чтобы узнать о его владениях и способностях.</p>
 
-  <ul>
+  <div class="monarchs-grid">
     <% monarchs.forEach(function(monarch) { %>
-      <li>
-        <a href="/monarchs/<%= monarch.slug %>"><%= monarch.name %></a> — <%= monarch.title %>
-      </li>
+      <article class="monarch-card" style="--accent: <%= monarch.accent %>;">
+        <h2 class="monarch-accent"><%= monarch.name %></h2>
+        <p><strong>Титул:</strong> <%= monarch.title %></p>
+        <p><strong>Стихия:</strong> <%= monarch.element %></p>
+        <p><strong>Владения:</strong> <%= monarch.domain %></p>
+        <p><%= monarch.description %></p>
+        <a class="monarch-link" href="/monarchs/<%= monarch.slug %>">Перейти к монарху →</a>
+      </article>
     <% }); %>
-  </ul>
+  </div>
 </body>
 </html>
